@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volt Zen - Vizag's Premium EV Cab Service</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased pb-20 md:pb-8">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-slate-900 text-white shadow-md">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-to-tr from-green-500 to-emerald-400 rounded-xl flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-green-500/30">
+                    ⚡
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1">
+                        VOLT<span class="text-green-400">ZEN</span>
+                    </h1>
+                    <p class="text-[10px] text-slate-400 font-medium tracking-wider uppercase">Vizag 100% EV Fleet</p>
+                </div>
+            </div>
+            <a href="tel:+919666094488" class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-xs font-semibold text-green-400 hover:bg-slate-700 transition">
+                <i class="fa-solid fa-phone text-xs"></i> Call Us
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="relative bg-slate-900 text-white overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80" alt="EV Cabs" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/80 to-slate-900"></div>
+        
+        <div class="relative z-10 max-w-md mx-auto px-5 pt-6 pb-8">
+            <span class="inline-flex items-center gap-1.5 bg-green-500/20 text-green-300 text-xs font-semibold px-3 py-1 rounded-full border border-green-500/30 mb-3">
+                <i class="fa-solid fa-leaf text-xs text-green-400"></i> Zero Emission • Silent Rides
+            </span>
+            <h2 class="text-2xl font-bold leading-tight">Quiet, Clean & Reliable Rides across Vizag</h2>
+            <p class="text-xs text-slate-300 mt-1">Point-to-Point, Hourly Rentals & Airport Hotspots. No Surge Fares!</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-md mx-auto px-4 -mt-4 relative z-20">
+        <div class="glass-card rounded-2xl shadow-xl border border-slate-200/80 p-5">
+            
+            <!-- Ride Type Tabs -->
+            <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl mb-5">
+                <button id="tab-instant" onclick="switchTab('instant')" class="py-2.5 rounded-lg text-[11px] font-bold transition-all shadow-sm bg-white text-slate-900">
+                    <i class="fa-solid fa-bolt text-green-500 block text-sm mb-0.5"></i> Direct Ride
+                </button>
+                <button id="tab-hourly" onclick="switchTab('hourly')" class="py-2.5 rounded-lg text-[11px] font-bold transition-all text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-clock text-amber-500 block text-sm mb-0.5"></i> Hourly Rental
+                </button>
+                <button id="tab-schedule" onclick="switchTab('schedule')" class="py-2.5 rounded-lg text-[11px] font-bold transition-all text-slate-600 hover:text-slate-900">
+                    <i class="fa-regular fa-calendar-check text-blue-500 block text-sm mb-0.5"></i> Schedule
+                </button>
+            </div>
+
+            <!-- Booking Form -->
+            <form id="bookingForm" onsubmit="handleBooking(event)" class="space-y-4">
+                
+                <!-- Pickup -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">PICKUP LOCATION</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-circle-dot absolute left-3.5 top-3.5 text-green-500 text-sm"></i>
+                        <input type="text" id="pickup" required placeholder="e.g. Siripuram, Visakhapatnam" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <!-- Drop -->
+                <div id="dropContainer">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">DROP LOCATION</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-location-dot absolute left-3.5 top-3.5 text-red-500 text-sm"></i>
+                        <input type="text" id="drop" placeholder="e.g. Vizag Airport / Railway Station" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <!-- Hourly Package Options (JS ద్వారా ఆటో డిస్‌ప్లే అవుతుంది) -->
+                <div id="hourlyFields" class="hidden">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">SELECT HOURLY PACKAGE</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-stopwatch absolute left-3.5 top-3.5 text-amber-500 text-sm"></i>
+                        <select id="hourlyPackage" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition">
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Schedule Options -->
+                <div id="scheduleFields" class="hidden grid grid-cols-2 gap-3 pt-1">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">DATE</label>
+                        <input type="date" id="rideDate" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">TIME</label>
+                        <input type="time" id="rideTime" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                </div>
+
+                <!-- Passenger Details -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">NAME</label>
+                        <input type="text" id="custName" required placeholder="Your Name" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">PHONE NUMBER</label>
+                        <input type="tel" id="custPhone" required placeholder="10-digit Mobile" pattern="[0-9]{10}" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                </div>
+
+                <!-- WhatsApp Button -->
+                <button type="submit" class="w-full mt-2 bg-gradient-to-r from-green-600 to-emerald-500 hover:from-green-700 hover:to-emerald-600 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-green-500/25 flex items-center justify-center gap-2 text-sm transition transform active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Book via WhatsApp Now
+                </button>
+            </form>
+        </div>
+
+        <!-- Hourly Rental Cards -->
+        <div class="mt-8">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Hourly Rental Packages</h3>
+                <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">Multiple Stops</span>
+            </div>
+            <div id="hourlyTariffCards" class="grid grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- EV Fleet Showcase -->
+        <div class="mt-8">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Our Electric Fleet</h3>
+                <span class="text-[11px] font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">100% EV Cabs</span>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-4 hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=300&q=80" alt="EV Sedan" class="w-24 h-20 object-cover rounded-xl bg-slate-100">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-slate-900">Volt Comfort Sedan</h4>
+                            <span id="sedanRateDisplay" class="text-xs font-extrabold text-green-600"></span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Tata Tigor EV / XPRES-T</p>
+                        <div class="flex items-center gap-3 mt-2 text-[10px] text-slate-600 font-medium">
+                            <span><i class="fa-solid fa-user text-slate-400"></i> 4 Seats</span>
+                            <span><i class="fa-solid fa-snowflake text-slate-400"></i> AC</span>
+                            <span><i class="fa-solid fa-suitcase text-slate-400"></i> 2 Bags</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center gap-4 hover:shadow-md transition">
+                    <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=300&q=80" alt="EV SUV" class="w-24 h-20 object-cover rounded-xl bg-slate-100">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-slate-900">Volt SUV / Nexon EV</h4>
+                            <span id="suvRateDisplay" class="text-xs font-extrabold text-green-600"></span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Extra Boot Space & Comfort</p>
+                        <div class="flex items-center gap-3 mt-2 text-[10px] text-slate-600 font-medium">
+                            <span><i class="fa-solid fa-user text-slate-400"></i> 4 Seats</span>
+                            <span><i class="fa-solid fa-suitcase text-slate-400"></i> 4 Bags</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotspot Flat Fare Card -->
+        <div class="mt-8 bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-2xl shadow-lg border border-slate-700">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-plane-departure text-green-400"></i> Vizag Popular Hotspot Rates
+                </h3>
+                <span class="text-[10px] bg-green-500/20 text-green-300 font-bold px-2 py-0.5 rounded">Fixed Prices</span>
+            </div>
+            <div id="hotspotsContainer" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-slate-400 text-xs py-4">
+            <p class="font-semibold text-slate-600">Volt Zen EV Mobility Services</p>
+            <p class="text-[10px] text-slate-400 mt-1">Visakhapatnam, Andhra Pradesh</p>
+        </footer>
+    </main>
+
+    <script>
+        // =========================================================================
+        // 💰 PRICE CONFIGURATION (రేట్లు ఇక్కడ ఒక్కచోట మార్చండి)
+        // =========================================================================
+        const PRICE_CONFIG = {
+            // 1. HOURLY RENTAL PACKAGES
+            hourlyPackages: [
+                { hours: "2 Hrs", kms: "20 Kms", price: 499, desc: "Mini City Run" },
+                { hours: "4 Hrs", kms: "40 Kms", price: 899, desc: "Half Day / Shopping" },
+                { hours: "8 Hrs", kms: "80 Kms", price: 1699, desc: "Full Day City Tour" },
+                { hours: "12 Hrs", kms: "120 Kms", price: 2399, desc: "Extended Day Package" }
+            ],
+
+            // 2. FLEET PER KM RATES
+            fleetRates: {
+                sedan: 18,
+                suv: 22
+            },
+
+            // 3. FIXED HOTSPOT FARES
+            hotspots: [
+                { route: "Siripuram ➔ Vizag Airport", fare: 450 },
+                { route: "RTC Complex ➔ Rushikonda Beach", fare: 350 },
+                { route: "Railway Station ➔ Gajuwaka", fare: 400 }
+            ]
+        };
+        // =========================================================================
+
+        document.addEventListener("DOMContentLoaded", function() {
+            renderPricingUI();
+        });
+
+        function renderPricingUI() {
+            // Populate Dropdown
+            const hourlySelect = document.getElementById('hourlyPackage');
+            hourlySelect.innerHTML = PRICE_CONFIG.hourlyPackages.map(pkg => 
+                `<option value="${pkg.hours} / ${pkg.kms} (₹${pkg.price})">${pkg.hours} / ${pkg.kms} - ₹${pkg.price} (${pkg.desc})</option>`
+            ).join('');
+
+            // Populate Tariff Cards
+            const hourlyCards = document.getElementById('hourlyTariffCards');
+            hourlyCards.innerHTML = PRICE_CONFIG.hourlyPackages.map((pkg, index) => {
+                const colorClass = index < 2 ? "text-amber-600" : "text-emerald-600";
+                const icon = index < 2 ? "fa-clock" : (index === 2 ? "fa-sun" : "fa-car-side");
+                return `
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center gap-1.5 ${colorClass} font-extrabold text-xs">
+                            <i class="fa-solid ${icon}"></i> ${pkg.hours} / ${pkg.kms}
+                        </div>
+                        <div class="text-lg font-black text-slate-900 mt-1">₹${pkg.price.toLocaleString('en-IN')}</div>
+                        <p class="text-[10px] text-slate-500 mt-0.5">${pkg.desc}</p>
+                    </div>
+                `;
+            }).join('');
+
+            // Populate Fleet Rates
+            document.getElementById('sedanRateDisplay').innerText = `₹${PRICE_CONFIG.fleetRates.sedan}/km`;
+            document.getElementById('suvRateDisplay').innerText = `₹${PRICE_CONFIG.fleetRates.suv}/km`;
+
+            // Populate Hotspots
+            const hotspotsContainer = document.getElementById('hotspotsContainer');
+            hotspotsContainer.innerHTML = PRICE_CONFIG.hotspots.map((hs, idx) => `
+                <div class="flex justify-between items-center py-1.5 ${idx < PRICE_CONFIG.hotspots.length - 1 ? 'border-b border-slate-700/60' : ''}">
+                    <span class="text-slate-300">${hs.route}</span>
+                    <span class="font-bold text-green-400">₹${hs.fare} Flat</span>
+                </div>
+            `).join('');
+        }
+
+        let selectedTab = 'instant';
+
+        function switchTab(type) {
+            selectedTab = type;
+            const btnInstant = document.getElementById('tab-instant');
+            const btnHourly = document.getElementById('tab-hourly');
+            const btnSchedule = document.getElementById('tab-schedule');
+            
+            const dropContainer = document.getElementById('dropContainer');
+            const hourlyFields = document.getElementById('hourlyFields');
+            const scheduleFields = document.getElementById('scheduleFields');
+
+            const activeStyle = "py-2.5 rounded-lg text-[11px] font-bold transition-all shadow-sm bg-white text-slate-900";
+            const inactiveStyle = "py-2.5 rounded-lg text-[11px] font-bold transition-all text-slate-600 hover:text-slate-900";
+
+            btnInstant.className = inactiveStyle;
+            btnHourly.className = inactiveStyle;
+            btnSchedule.className = inactiveStyle;
+
+            if (type === 'instant') {
+                btnInstant.className = activeStyle;
+                dropContainer.classList.remove('hidden');
+                hourlyFields.classList.add('hidden');
+                scheduleFields.classList.add('hidden');
+                document.getElementById('drop').required = true;
+            } else if (type === 'hourly') {
+                btnHourly.className = activeStyle;
+                dropContainer.classList.add('hidden');
+                hourlyFields.classList.remove('hidden');
+                scheduleFields.classList.add('hidden');
+                document.getElementById('drop').required = false;
+            } else if (type === 'schedule') {
+                btnSchedule.className = activeStyle;
+                dropContainer.classList.remove('hidden');
+                hourlyFields.classList.add('hidden');
+                scheduleFields.classList.remove('hidden');
+                document.getElementById('drop').required = true;
+            }
+        }
+
+        function handleBooking(event) {
+            event.preventDefault();
+            
+            const pickup = document.getElementById('pickup').value;
+            const drop = document.getElementById('drop').value;
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            
+            let message = `*VOLT ZEN CAB BOOKING REQUEST*%0A%0A`;
+            message += `📍 *Pickup:* ${pickup}%0A`;
+
+            if (selectedTab === 'hourly') {
+                const hourlyPkg = document.getElementById('hourlyPackage').value;
+                message += `⏱️ *Package:* HOURLY RENTAL - ${hourlyPkg}%0A`;
+            } else {
+                message += `🏁 *Drop:* ${drop}%0A`;
+            }
+
+            message += `👤 *Passenger:* ${name}%0A`;
+            message += `📞 *Phone:* ${phone}%0A`;
+            message += `⚡ *Ride Type:* ${selectedTab.toUpperCase()}%0A`;
+
+            if (selectedTab === 'schedule') {
+                const date = document.getElementById('rideDate').value;
+                const time = document.getElementById('rideTime').value;
+                message += `📅 *Date:* ${date}%0A`;
+                message += `⏰ *Time:* ${time}%0A`;
+            }
+
+            message += `%0APlease confirm vehicle availability & fare quote.`;
+
+            const whatsappNum = "919666094488";
+            const whatsappUrl = `https://wa.me/${whatsappNum}?text=${message}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
